@@ -6,6 +6,15 @@ if [[ $- != *i* ]] && ! shopt -q login_shell ; then
 	return
 fi
 
+# Non-interactive login shells (e.g. Claude Code's `bash -c -l`) whose parent already
+# loaded this file inherit its exported vars and functions (public functions are
+# `export -f`d at the end of this file), so skip the ~seconds-long reload. Aliases and
+# completions are lost, but neither works in non-interactive shells anyway. Caveat:
+# the inherited environment is as stale as the parent shell.
+if [[ $- != *i* ]] && [ -n "$RC_LOADED" ]; then
+	return
+fi
+
 debug() {
   if [ -n "$VERBOSE" ] || [ -n "$DEBUG" ]; then
     echo $@
@@ -64,12 +73,20 @@ load_helpers() {
           gitignore="$dir/global.gitignore"
           if [ -s "$gitignore" ]; then
             debug "Adding global git ignore file: $gitignore"
-            git add-global-ignore "$gitignore"
+            if [ -n "$_RC_LOADING" ]; then
+              _rc_gitignores+=("$gitignore")
+            else
+              git add-global-ignore "$gitignore"
+            fi
           fi
           gitconfig="$dir/.gitconfig"
           if [ -s "$gitconfig" ]; then
             debug "Adding global git config file: $gitconfig"
-            git-add-global-file include.path "$gitconfig"
+            if [ -n "$_RC_LOADING" ]; then
+              _rc_gitconfigs+=("$gitconfig")
+            else
+              git-add-global-file include.path "$gitconfig"
+            fi
           fi
         else
           debug "Couldn't source nonexistent file: '$dir'"
@@ -77,6 +94,13 @@ load_helpers() {
     done
 }
 export -f load_helpers
+
+# While set, `load_helpers` accumulates modules' global-git-config files instead of
+# registering each with its own `git` invocation (one fork-set per module, ~40ms × 45
+# modules); a single flush near the end of this file registers them all at once.
+_RC_LOADING=1
+_rc_gitignores=()
+_rc_gitconfigs=()
 
 load_helpers bash  # Load this module first; it provides `prepend_to_path` referenced above
 load_helpers path
@@ -123,5 +147,44 @@ fi
 
 [ -f ~/.claude/rc ] && source ~/.claude/rc
 
+# Flush the global-git-config files accumulated by `load_helpers` (see `_RC_LOADING`
+# above); later interactive `load_helpers` calls register theirs directly again.
+unset _RC_LOADING
+[ ${#_rc_gitignores[@]} -eq 0 ] || git-add-global-ignore "${_rc_gitignores[@]}"
+[ ${#_rc_gitconfigs[@]} -eq 0 ] || git-add-global-file include.path "${_rc_gitconfigs[@]}"
+unset _rc_gitignores _rc_gitconfigs
+
 dedupe_path_var PATH PYTHONPATH
+
+# Export every public function defined by rc files under these roots (plain `foo() {}`
+# definitions; `defn` ones are already exported), so that non-interactive login shells
+# can rely on the inherited environment and return early (see `RC_LOADED` at top).
+# Functions only registered as completions (`complete -F`) stay unexported; other `_`-
+# prefixed helpers are exported, since exported functions (e.g. `tma`) may call them.
+_rc_export_fns() {
+  local was_extdebug=
+  shopt -q extdebug && was_extdebug=1
+  shopt -s extdebug  # makes `declare -F <fn>` report each function's source file
+  local -A skip=()
+  local words w i
+  while read -r -a words; do
+    for ((i=0; i<${#words[@]}-1; i++)); do
+      [ "${words[i]}" = -F ] && skip["${words[i+1]}"]=1
+    done
+  done < <(complete -p 2>/dev/null)
+  local fn line src
+  while read -r fn line src; do
+    [ -n "${skip[$fn]:-}" ] && continue
+    case "$src" in
+      "$HOME/.rc/"*|"$HOME/.private/"*|"$HOME/.config/tmux/"*|"${XDG_CACHE_HOME:-$HOME/.cache}/rc/"*)
+        export -f "$fn"
+        ;;
+    esac
+  done < <(declare -F $(compgen -A function))
+  [ -n "$was_extdebug" ] || shopt -u extdebug
+}
+_rc_export_fns
+unset -f _rc_export_fns
+
+export RC_LOADED=1
 
