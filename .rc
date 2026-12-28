@@ -110,6 +110,7 @@ load_helpers which  # Some modules below use the `which-exists` helper
 
 if [[ "$(uname -a)" =~ ^Darwin* ]]; then
   load_helpers osx
+  load_helpers iterm
 fi
 
 load_helpers \
