@@ -25,3 +25,7 @@ The split existed so servers wouldn't carry mac-only modules, synced by a GHA wo
 
 - Legacy GitHub branches `docker`, `il`, `reduced`, `test-all`: left alone pending Ryan's review.
 - `gl-all`/`gl-server` style per-host submodule branch juggling: dies with the machinery above; submodule `gl` remotes remain for manual mirroring.
+
+## Outcome (2026-12-29)
+
+Implemented as planned, in superproject commits `21c5b6f` (spec), `e377fab` (`-s ours` merge of `all`), `3bd1ce3` (collapse). Deltas from the plan: none. `commit-submodules.sh` was also removed (hardcoded the dead `gh-all`/`gh-server`/`gl-all`/`gl-server` branches). `.githooks/post-checkout.sh` wasn't even wired locally (`core.hooksPath` points at pnpm-dep-source hooks). The old `gcloud` module was rebased onto the pre-existing `ryan-williams/gcloud-helpers` repo (2020 history preserved; default branch switched `master`→`main`).
