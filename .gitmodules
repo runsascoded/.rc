@@ -1,3 +1,9 @@
+[submodule "1pass"]
+	path = 1pass
+	url = https://github.com/ryan-williams/1pass-helpers.git
+[submodule "R"]
+	path = R
+	url = https://github.com/ryan-williams/R-helpers.git
 [submodule "arg"]
 	path = arg
 	url = https://github.com/ryan-williams/arg-helpers.git
@@ -13,6 +19,9 @@
 [submodule "case"]
 	path = case
 	url = https://github.com/ryan-williams/case-helpers.git
+[submodule "cf"]
+	path = cf
+	url = https://github.com/ryan-williams/cf-helpers.git
 [submodule "col"]
 	path = col
 	url = https://github.com/ryan-williams/col-helpers.git
@@ -46,6 +55,9 @@
 [submodule "find"]
 	path = find
 	url = https://github.com/ryan-williams/find-helpers.git
+[submodule "gcloud"]
+	path = gcloud
+	url = https://github.com/ryan-williams/gcloud-helpers.git
 [submodule "geo"]
 	path = geo
 	url = https://github.com/ryan-williams/geo-helpers
@@ -55,12 +67,18 @@
 [submodule "grep"]
 	path = grep
 	url = https://github.com/ryan-williams/grep-helpers.git
+[submodule "hammerspoon"]
+	path = hammerspoon
+	url = https://github.com/ryan-williams/hammerspoon-files.git
 [submodule "head-tail"]
 	path = head-tail
 	url = https://github.com/ryan-williams/head-tail-helpers.git
 [submodule "histogram"]
 	path = histogram
 	url = https://github.com/ryan-williams/histogram-helpers.git
+[submodule "iterm"]
+	path = iterm
+	url = https://github.com/ryan-williams/iterm-helpers.git
 [submodule "java"]
 	path = java
 	url = https://github.com/ryan-williams/java-helpers.git
@@ -91,6 +109,9 @@
 [submodule "num"]
 	path = num
 	url = https://github.com/ryan-williams/num-helpers.git
+[submodule "osx"]
+	path = osx
+	url = https://github.com/ryan-williams/osx-helpers.git
 [submodule "parallel"]
 	path = parallel
 	url = https://github.com/ryan-williams/parallel-helpers.git
@@ -109,12 +130,12 @@
 [submodule "py"]
 	path = py
 	url = https://github.com/ryan-williams/py-helpers.git
-[submodule "R"]
-	path = R
-	url = https://github.com/ryan-williams/R-helpers.git
 [submodule "rsync"]
 	path = rsync
 	url = https://github.com/ryan-williams/rsync-helpers.git
+[submodule "ruby"]
+	path = ruby
+	url = https://github.com/ryan-williams/ruby-helpers.git
 [submodule "rust"]
 	path = rust
 	url = https://github.com/ryan-williams/rust-helpers.git
@@ -139,9 +160,15 @@
 [submodule "which"]
 	path = which
 	url = https://github.com/ryan-williams/which-helpers.git
+[submodule "whisper"]
+	path = whisper
+	url = https://github.com/ryan-williams/whisper-helpers.git
 [submodule "whitespace"]
 	path = whitespace
 	url = https://github.com/ryan-williams/whitespace-helpers.git
+[submodule "xlsx"]
+	path = xlsx
+	url = https://github.com/ryan-williams/xlsx-helpers.git
 [submodule "xml"]
 	path = xml
 	url = https://github.com/ryan-williams/xml-helpers.git

@@ -7,17 +7,14 @@ Bash aliases and helper scripts
 . <(curl -L https://j.mp/_rc) runsascoded/.rc
 ```
 
-This downloads [`clone-and-source.sh`] and runs it on this repo/branch, cloning into `.rc/`, appending to `.bashrc` (to `source` [`.rc`] in new sessions), and `source`ing [`.rc`] in the current session.
+This downloads [`clone-and-source.sh`] and runs it on this repo, cloning into `.rc/` (with all submodules), appending to `.bashrc` (to `source` [`.rc`] in new sessions), and `source`ing [`.rc`] in the current session.
 
-This branch ([srv]) is default; [all] includes a few additional modules:
+Every module is a registered submodule on the one branch ([srv]); [`.rc`]'s `load_helpers` silently skips module dirs that aren't checked out, so a machine only needs the subset it uses. For a leaner install (e.g. on servers, skipping mac-only modules):
+
 ```bash
-submodules() {
-    git ls-tree "$@" | grep commit | awk '{print $4}'
-}
-comm -3 <(submodules srv) <(submodules all)
-#	hammerspoon
-#	osx
-#	ruby
+git clone https://github.com/runsascoded/.rc.git ~/.rc
+~/.rc/init-modules -s   # skips hammerspoon, iterm, osx, whisper
+echo '. ~/.rc/.rc' >> ~/.bashrc
 ```
 
 [This repo][gl .rc] and [its submodules][gl rc] are also mirrored on GitLab.
@@ -25,10 +22,44 @@ comm -3 <(submodules srv) <(submodules all)
 ## Install dependencies (optional)
 
 A few submodules require additional setup steps (but can be ignored if unused):
+- [hammerspoon](./hammerspoon) → [Hammerspoon]
 - [java](./jar) → [jenv](https://www.jenv.be/)
 - [js](./js) → [nvm](https://github.com/nvm-sh/nvm)
 - [parallel](./parallel) → [GNU Parallel](https://www.gnu.org/software/parallel/)
 - [python](./py): doesn't install Python, but provides [`install_pyenv`] and [`install_conda`] helpers.
+- [ruby](./ruby) → [rbenv](https://github.com/rbenv/rbenv)
+
+### OSX
+
+On OSX, these brew packages should cover most or all of the above:
+
+```bash
+brew install \
+    1password-cli \
+    autoconf \
+    coreutils \
+    gettext \
+    git \
+    grep \
+    htop \
+    jenv \
+    mysql \
+    ncurses \
+    nvm \
+    openssl \
+    parallel \
+    pcre \
+    pcre2 \
+    pkg-config \
+    pyenv \
+    pyenv-virtualenv \
+    rbenv \
+    readline \
+    ruby-build \
+    sqlite \
+    xz \
+    zlib
+```
 
 ## Configs
 
@@ -53,7 +84,6 @@ sudo ln $HOME/.rc/linux/htoprc /root/.config/htop/
 [`clone-and-source.sh`]: https://github.com/ryan-williams/git-helpers/blob/master/clone/clone-and-source.sh
 [`.rc`]: .rc
 [srv]: https://github.com/runsascoded/.rc/tree/srv
-[all]: https://github.com/runsascoded/.rc/tree/all
 [gl .rc]: https://gitlab.com/runsascoded/.rc
 [gl rc]: https://gitlab.com/runsascoded/rc
 

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Initialize this repo's submodules.
+#
+# Every module is registered in .gitmodules; `load_helpers` (in `.rc`) silently
+# skips module dirs that aren't checked out, so machines only need the subset
+# they use.
+#
+# Usage: init-modules [-n] [-s] [module...]
+#   -s, --server  skip mac-only modules
+#   -n, --dry-run print the `git submodule update` command instead of running it
+#   module...     init only these modules (overrides -s)
+
+set -euo pipefail
+
+err() { printf '%s\n' "$*" >&2; }
+
+MAC_ONLY=(hammerspoon iterm osx whisper)
+
+server=
+dry_run=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -s|--server) server=1; shift ;;
+    -n|--dry-run) dry_run=1; shift ;;
+    -*) err "init-modules: unknown option: $1"; exit 2 ;;
+    *) break ;;
+  esac
+done
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+if [ $# -gt 0 ]; then
+  modules=("$@")
+else
+  mapfile -t modules < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}')
+  if [ -n "$server" ]; then
+    filtered=()
+    for m in "${modules[@]}"; do
+      skip=
+      for x in "${MAC_ONLY[@]}"; do
+        [ "$m" = "$x" ] && skip=1 && break
+      done
+      [ -n "$skip" ] || filtered+=("$m")
+    done
+    modules=("${filtered[@]}")
+  fi
+fi
+
+cmd=(git submodule update --init --)
+cmd+=("${modules[@]}")
+if [ -n "$dry_run" ]; then
+  echo "${cmd[*]}"
+else
+  "${cmd[@]}"
+fi
