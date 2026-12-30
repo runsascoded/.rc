@@ -17,13 +17,15 @@ git clone https://github.com/runsascoded/.rc.git ~/.rc
 echo '. ~/.rc/.rc' >> ~/.bashrc
 ```
 
+To update a lean install, use `git pull && git submodule update` (only touches modules that are already initialized). `prs` runs `git submodule update --init --recursive`, which pulls in every module.
+
 [This repo][gl .rc] and [its submodules][gl rc] are also mirrored on GitLab.
 
 ## Install dependencies (optional)
 
 A few submodules require additional setup steps (but can be ignored if unused):
 - [hammerspoon](./hammerspoon) → [Hammerspoon]
-- [java](./jar) → [jenv](https://www.jenv.be/)
+- [java](./java) → [jenv](https://www.jenv.be/)
 - [js](./js) → [nvm](https://github.com/nvm-sh/nvm)
 - [parallel](./parallel) → [GNU Parallel](https://www.gnu.org/software/parallel/)
 - [python](./py): doesn't install Python, but provides [`install_pyenv`] and [`install_conda`] helpers.
@@ -81,7 +83,7 @@ sudo ln $HOME/.rc/linux/htoprc /root/.config/htop/
 ```
 
 
-[`clone-and-source.sh`]: https://github.com/ryan-williams/git-helpers/blob/master/clone/clone-and-source.sh
+[`clone-and-source.sh`]: https://github.com/ryan-williams/git-helpers/blob/main/clone/clone-and-source.sh
 [`.rc`]: .rc
 [srv]: https://github.com/runsascoded/.rc/tree/srv
 [gl .rc]: https://gitlab.com/runsascoded/.rc

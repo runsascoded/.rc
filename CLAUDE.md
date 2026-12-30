@@ -17,7 +17,7 @@ This is a dotfiles repository (`.rc`) that provides modular bash helpers organiz
 ## Key Commands
 
 ### Repository Management
-- `prs` / `pull_remote_source` - Update repo and all submodules, reload configuration
+- `prs` / `pull_remote_source` - Update repo and all submodules, reload configuration (runs `submodule update --init`, so it checks out every module, including ones a lean `init-modules -s` install skipped)
 - `init-modules [-s]` - Initialize submodules (all, or server subset)
 - `configure-remotes.sh` - Set up dual GitHub/GitLab remotes for submodules
 
