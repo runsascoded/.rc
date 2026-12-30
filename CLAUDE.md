@@ -12,7 +12,7 @@ This is a dotfiles repository (`.rc`) that provides modular bash helpers organiz
 - **Single branch**: `srv` (the default; the name is historical — it previously meant "server-only modules", before the `all`/`srv` split was collapsed in Dec 2026)
 - **Subset checkouts**: `load_helpers` (in `.rc`) silently skips module dirs that aren't checked out, so machines init only the modules they use; `init-modules [-s|--server]` inits everything (or everything minus mac-only modules: `hammerspoon`, `iterm`, `osx`, `whisper`)
 - **Auto-loading**: Main `.rc` file sources all helper modules automatically
-- A GitLab mirror exists (`gl` remote); push there manually when desired
+- **GitHub and GitLab are peers**: each is self-contained, and its viewers shouldn't be able to tell it isn't primary. See "GitHub / GitLab" below
 
 ## Key Commands
 
@@ -28,6 +28,16 @@ This is a dotfiles repository (`.rc`) that provides modular bash helpers organiz
 ### Testing
 - Individual modules may have test scripts in their `test/` directories
 - No global test suite - modules are independent
+
+## GitHub / GitLab
+
+Some content intentionally differs between the two hosts, long-term. Never force-push one over the other.
+
+- **This repo**: `srv` → `gh/srv`; `glm` → `gl/srv` (worktree: `wt/glm`). `glm` differs only in `.gitmodules` URLs, links and install commands in `README.md` / `CLAUDE.md`, and gitlinks of the forked modules
+- **Forked modules** (`1pass`, `aws`, `dvc`, `parquet`, `py`): `ghm` → `gh/main`, `glm` → `gl/main`. READMEs differ, and in `dvc` / `parquet` CI does too. Cherry-pick between the branches
+- **Other modules**: same history on both hosts; fast-forward GitLab's `main` to GitHub's
+
+To update GitLab: push modules there first, then `git merge srv` in `wt/glm`, keeping GitLab URLs in `.gitmodules` (including for new modules) and pointing forked modules' gitlinks at their `glm`, and `git push gl glm:srv`.
 
 ## Module Structure
 
