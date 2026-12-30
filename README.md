@@ -19,7 +19,7 @@ echo '. ~/.rc/.rc' >> ~/.bashrc
 
 To update, run `prs` (`git pull --rebase`, update the modules that are already checked out, and re-`source`). It doesn't check out modules added since; use `init-modules` (`-s` on servers) for that.
 
-[This repo][gl .rc] and [its submodules][gl rc] are also mirrored on GitLab.
+[This repo][gl .rc] and [most of its submodules][gl rc] are also mirrored on GitLab.
 
 ## Install dependencies (optional)
 
