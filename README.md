@@ -17,7 +17,7 @@ git clone https://github.com/runsascoded/.rc.git ~/.rc
 echo '. ~/.rc/.rc' >> ~/.bashrc
 ```
 
-To update a lean install, use `git pull && git submodule update` (only touches modules that are already initialized). `prs` runs `git submodule update --init --recursive`, which pulls in every module.
+To update, run `prs` (`git pull --rebase`, update the modules that are already checked out, and re-`source`). It doesn't check out modules added since; use `init-modules` (`-s` on servers) for that.
 
 [This repo][gl .rc] and [its submodules][gl rc] are also mirrored on GitLab.
 
@@ -28,7 +28,7 @@ A few submodules require additional setup steps (but can be ignored if unused):
 - [java](./java) → [jenv](https://www.jenv.be/)
 - [js](./js) → [nvm](https://github.com/nvm-sh/nvm)
 - [parallel](./parallel) → [GNU Parallel](https://www.gnu.org/software/parallel/)
-- [python](./py): doesn't install Python, but provides [`install_pyenv`] and [`install_conda`] helpers.
+- [python](./py) → [uv] (there's also an [`install_conda`] helper)
 - [ruby](./ruby) → [rbenv](https://github.com/rbenv/rbenv)
 
 ### OSX
@@ -89,8 +89,8 @@ sudo ln $HOME/.rc/linux/htoprc /root/.config/htop/
 [gl .rc]: https://gitlab.com/runsascoded/.rc
 [gl rc]: https://gitlab.com/runsascoded/rc
 
-[`install_pyenv`]: https://github.com/ryan-williams/py-helpers/blob/2d87d1e9268eb0306ca9a9a6608d90ee500d92b5/.py-rc#L163-L202
-[`install_conda`]: https://github.com/ryan-williams/py-helpers/blob/2d87d1e9268eb0306ca9a9a6608d90ee500d92b5/.conda-rc#L16-L49
+[uv]: https://docs.astral.sh/uv/
+[`install_conda`]: https://github.com/ryan-williams/py-helpers/blob/main/.conda-rc
 [Hammerspoon]: https://www.hammerspoon.org/
 [git-helpers]: https://github.com/ryan-williams/git-helpers
 
